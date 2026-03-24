@@ -10,7 +10,7 @@ perception_sensors:
       orientation: [0.0,0.0,0.0]
     observation:
       min_range: 1
-      max_range: 45
+      max_range: 15
       min_angle_horizontal: -1.0472
       max_angle_horizontal: 1.0472
       min_angle_vertical: -0.2181662
@@ -20,14 +20,14 @@ perception_sensors:
       prob_min_dist: 0.99
       prob_decrease_dist_linear: 0.01
       prob_decrease_dist_quadratic: 0.00012
-      min_prob: 0.1
+      min_prob: 0.5
 
     classification:
       max_dist: 15
       prob_min_dist: 0.99
-      prob_decrease_dist_linear: 0.01
-      prob_decrease_dist_quadratic: 0.000125
-      min_prob: 0.2 # 0.2 is equivalent to random guessing (5 classes)
+      prob_decrease_dist_linear: 0.00
+      prob_decrease_dist_quadratic: 0.00
+      min_prob: 0.8 # 0.2 is equivalent to random guessing (5 classes)
 
     noise:
       cartesian: #x, y, z
