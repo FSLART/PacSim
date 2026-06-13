@@ -1,22 +1,22 @@
 vehicle_model:
   simple_bicycle_model:
     kinematics:
-      lf: 0.72          # CoG to front axle (m)
-      lr: 0.72          # CoG to rear axle (m)
-      sf: 1.48          # front half-track width (m)
-      sr: 1.48          # rear half-track width (m)
+      lf: 0.8525          # CoG to front axle (m)
+      lr: 0.6975          # CoG to rear axle (m)
+      sf: 1.20          # front half-track width (m)
+      sr: 1.19          # rear half-track width (m)
     tire:
       Blat: 9.63    # Stiffness factor — controls how quickly lateral force builds up with slip angle
       Clat: -1.39   # Shape factor — defines the general shape of the force curve
-      Dlat: 1.6     # Peak factor — maximum lateral force coefficient (~peak friction)
-      Elat: 1.0     # Curvature factor — controls behaviour past the peak
+      Dlat: 3.0     # Peak factor — maximum lateral force coefficient (~peak friction)
+      Elat: 2.8     # Curvature factor — controls behaviour past the peak
     aero:
-      cla: 4.4          # Lift coefficient x area (downforce)
+      cla: 20         # Lift coefficient x area (downforce)
       cda: 1.44          # Drag coefficient x area
       aeroArea: 1     # Reference area (m²)
     m: 250.0            # Total vehicle mass (kg)
-    Izz: 250.0          # Yaw moment of inertia (kg·m²)
-    wheelRadius: 0.206  # Wheel + tire radius (m)
+    Izz: 110.0          # Yaw moment of inertia (kg·m²)
+    wheelRadius: 0.2032  # Wheel + tire radius (m)
     gearRatio: 14.73          # Common fallback for both axles
     innerSteeringRatio: 0.25666
     outerSteeringRatio: 0.17266
@@ -27,10 +27,10 @@ vehicle_model:
       maxMotorTorque: 31.6   # Nm — peak torque each motor can produce.
       maxPower: 75000.0       # W  — total power cap.
       frontTorqueBias: 0.4    # How to split torque between front and rear axle.
-      absoluteMotorTorqueLimit: 120.0 # Nm — hardware hard limit per motor.
+      absoluteMotorTorqueLimit: 31.6 # Nm — hardware hard limit per motor.
       Kt: 0.492   # Nm/A — motor torque constant.
-      maxPhaseCurrent: 999.0  # A — max current the inverter can deliver per motor.
+      maxPhaseCurrent: 80.0  # A — max current the inverter can deliver per motor.
     torqueVectoring:
-      tvGain: 0.3           # K — split aggressiveness on the rear axle.
+      tvGain: 0.0           # K — split aggressiveness on the rear axle.
       maxSteeringAngle: 30.0  # degrees — full lock reference for normalization.
 

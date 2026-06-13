@@ -24,10 +24,10 @@ perception_sensors:
 
     classification:
       max_dist: 15
-      prob_min_dist: 0.99
+      prob_min_dist: 1.00
       prob_decrease_dist_linear: 0.00
       prob_decrease_dist_quadratic: 0.00
-      min_prob: 0.8 # 0.2 is equivalent to random guessing (5 classes)
+      min_prob: 1.0 # 0.2 is equivalent to random guessing (5 classes)
 
     noise:
       cartesian: #x, y, z
