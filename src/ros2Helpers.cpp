@@ -382,6 +382,27 @@ geometry_msgs::msg::TransformStamped createRosTransformMsg(const Eigen::Vector3d
 
     return transformStamped;
 }
+geometry_msgs::msg::PoseStamped createRosPoseMsg(
+    const Eigen::Vector3d& trans, const Eigen::Vector3d& rot, const std::string& frame, double time)
+{
+    geometry_msgs::msg::PoseStamped poseMsg;
+    poseMsg.header.stamp = rclcpp::Time(static_cast<uint64_t>(time * 1e9));
+    poseMsg.header.frame_id = frame;
+
+    poseMsg.pose.position.x = trans.x();
+    poseMsg.pose.position.y = trans.y();
+    poseMsg.pose.position.z = trans.z();
+
+    tf2::Quaternion q;
+    q.setRPY(0, 0, rot.z());
+    poseMsg.pose.orientation.x = q.x();
+    poseMsg.pose.orientation.y = q.y();
+    poseMsg.pose.orientation.z = q.z();
+    poseMsg.pose.orientation.w = q.w();
+
+    return poseMsg;
+}
+
 geometry_msgs::msg::TransformStamped createStaticTransform(
     const std::string& frame, const std::string& child_frame, double time)
 {

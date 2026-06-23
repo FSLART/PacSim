@@ -8,6 +8,7 @@
 #include <thread>
 #include <vector>
 
+#include "geometry_msgs/msg/pose_stamped.hpp"
 #include "geometry_msgs/msg/transform_stamped.hpp"
 #include "rosgraph_msgs/msg/clock.h"
 #include <geometry_msgs/msg/twist_with_covariance_stamped.hpp>
@@ -59,6 +60,7 @@ std::string mapFilePrefix;
 double simTime = 0.0;
 rclcpp::Publisher<rosgraph_msgs::msg::Clock>::SharedPtr clockPub;
 rclcpp::Publisher<geometry_msgs::msg::TwistWithCovarianceStamped>::SharedPtr velocity_pub;
+rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr posePub;
 rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr imu_pub;
 rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr mapVizPub;
 rclcpp::Publisher<pacsim::msg::Track>::SharedPtr trackPub;
@@ -197,6 +199,9 @@ int threadMainLoopFunc(std::shared_ptr<rclcpp::Node> node)
             = createRosTransformMsg(t, rEulerAngles, trackFrame, "car", simTime);
 
         br->sendTransform(transformStamped);
+
+        geometry_msgs::msg::PoseStamped poseMsg = createRosPoseMsg(t, rEulerAngles, trackFrame, simTime);
+        posePub->publish(poseMsg);
 
         if (deadTimeSteeringFront.availableDeadTime(simTime))
         {
@@ -609,6 +614,7 @@ int main(int argc, char** argv)
         = node->create_subscription<pacsim::msg::StampedScalar>("/pacsim/powerground_setpoint", 1, cbPowerGround);
 
     velocity_pub = node->create_publisher<geometry_msgs::msg::TwistWithCovarianceStamped>("/pacsim/velocity", 3);
+    posePub = node->create_publisher<geometry_msgs::msg::PoseStamped>("/pacsim/pose", 3);
 
     clockPub = node->create_publisher<rosgraph_msgs::msg::Clock>("/clock", 1);
 

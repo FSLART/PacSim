@@ -16,7 +16,7 @@ sensors:
     dead_time: 0.005
     error:
       mean: 0.0
-      sigma: 0.1
+      sigma: 0.0001
   torques:
     rate: 200
     dead_time: 0.005
@@ -46,10 +46,10 @@ sensors:
       dead_time: 0.005
       error_acc:
         mean: 0.0
-        sigma: 0.05
+        sigma: 0.0000005
       error_rot:
         mean: 0.0
-        sigma: 0.001
+        sigma: 0.00000001
   gnssSensors:
   - gnss:
     name: "gnss_front"

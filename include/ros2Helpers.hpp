@@ -3,6 +3,7 @@
 
 #include "rclcpp/rclcpp.hpp"
 
+#include "geometry_msgs/msg/pose_stamped.hpp"
 #include "geometry_msgs/msg/transform_stamped.hpp"
 #include "geometry_msgs/msg/twist_with_covariance_stamped.hpp"
 #include "pacsim/msg/gnss.hpp"
@@ -43,6 +44,9 @@ geometry_msgs::msg::TwistWithCovarianceStamped createRosTwistMsg(
 
 geometry_msgs::msg::TransformStamped createRosTransformMsg(const Eigen::Vector3d& trans, const Eigen::Vector3d& rot,
     const std::string& frame, const std::string& child_frame, double time);
+
+geometry_msgs::msg::PoseStamped createRosPoseMsg(
+    const Eigen::Vector3d& trans, const Eigen::Vector3d& rot, const std::string& frame, double time);
 
 geometry_msgs::msg::TransformStamped createStaticTransform(
     const std::string& frame, const std::string& child_frame, double time);
